@@ -1,0 +1,58 @@
+# --- research data: never in git (unpublished; share only with permission) ---
+data/**
+!data/README.md
+*.czi
+*.nd2
+*.tif
+*.tiff
+*.lif
+*.ome.zarr/
+*.mat
+
+# --- generated outputs (re-created by run_pipeline) ---
+outputs/**
+!outputs/README.md
+
+# --- example media: kept local until sharing permission is confirmed (see examples/README.md) ---
+examples/**/*.mp4
+examples/**/*.gif
+examples/**/*.png
+examples/**/*.csv
+
+# --- local archive of superseded code and migration scripts ---
+archive/
+
+# --- downloaded third-party software (scripts/fetch_*.sh) ---
+third_party/
+
+# --- local configuration overrides and secrets ---
+config/local_*.json
+config/*_local.json
+*.env
+.env*
+*credentials*
+*secret*
+*.pem
+*.key
+
+# --- MATLAB ---
+*.asv
+*.m~
+*.autosave
+slprj/
+*.mlappinstall
+*.mltbx
+
+# --- Python (not used by the pipeline; for any helper scripts) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
