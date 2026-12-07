@@ -9,7 +9,6 @@
 </p>
 
 *Example 01, four trenches of the example movie (180 s per frame). In each pair of panels the left one is the raw reporter (YFP) image and the right one shows the detections. Green circle: punctum inside the cell that is also found at the same place in an adjacent frame. Orange: inside the cell, this frame only. Grey: outside the cell region, not counted. Header: in-cell punctum count, the provisional onset frame and "CELL SIGNAL LOST" when the cell signal drops by more than half. All annotations are made by the algorithm; none are human-verified.*
-*(Example media are kept out of git until data-sharing permission is confirmed; see [examples/README.md](examples/README.md).)*
 
 ---
 
@@ -109,7 +108,7 @@ Details: [docs/installation.md](docs/installation.md).
 ## Quick start
 
 ```sh
-git clone https://github.com/<OWNER>/Phage_Assembly_MM.git      # <OWNER>: to be decided
+git clone https://github.com/ArkinLaboratory/Phage_Assembly_MM.git
 cd Phage_Assembly_MM
 sh scripts/fetch_bioformats.sh
 sh scripts/fetch_java.sh                 # Apple-silicon Macs only
@@ -170,11 +169,20 @@ Known issues:
 4. Only one movie has been analysed, so behaviour across recordings is unknown.
 5. Only macOS on Apple silicon has been tested.
 
+## Credits
+
+Developed in the **Arkin Laboratory, UC Berkeley**:
+- **Han-Jiun Ke**: pipeline design and implementation
+- **Josh Huang**: deterministic Gaussian-template detection concept; DeLTA segmentation exports used as reference data
+- **Adam Arkin**: principal investigator
+
+## License
+
+Code and documentation: [MIT License](LICENSE). The example videos, figures and tables in `examples/` are derived from unpublished microscopy data of the Arkin Laboratory and are shared with permission for illustration. Downloaded third-party components keep their own licenses (below).
+
 ## Acknowledgments and references
 
-*Contributor names, institutional attribution and the license are **to be confirmed** before this repository is made public. No license is granted yet: all rights reserved.*
-
-Software and methods used or adapted (citations to be checked before publication):
+Software and methods used or adapted:
 - **Bio-Formats**: Linkert M. *et al.* (2010) Metadata matters: access to image data in the real world. *J Cell Biol* 189:777–782. GPL-2.0; downloaded, not redistributed.
 - **DeLTA**: Lugagne J-B, Lin H, Dunlop MJ (2020) DeLTA: automated cell segmentation, tracking, and lineage reconstruction using deep learning. *PLoS Comput Biol* 16:e1007673; O'Connor OM *et al.* (2022) DeLTA 2.0. *PLoS Comput Biol* 18:e1009797. Its exports are used only as reference data.
 - **Gaussian PSF approximation**: Zhang B, Zerubia J, Olivo-Marin J-C (2007) Gaussian approximations of fluorescence microscope point-spread function models. *Appl Opt* 46:1819–1829.

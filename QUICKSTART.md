@@ -4,7 +4,7 @@ This guide takes you from nothing to annotated videos and result tables. No know
 
 ## 1. Get the code
 ```sh
-git clone https://github.com/<OWNER>/Phage_Assembly_MM.git      # <OWNER>: to be decided
+git clone https://github.com/ArkinLaboratory/Phage_Assembly_MM.git
 cd Phage_Assembly_MM
 ```
 Without git: download the ZIP from the GitHub page, unzip it, and `cd` into the folder.

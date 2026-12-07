@@ -19,7 +19,7 @@ Check your MATLAB: `ver` lists installed toolboxes.
 
 ## Steps
 ```sh
-git clone https://github.com/<OWNER>/Phage_Assembly_MM.git
+git clone https://github.com/ArkinLaboratory/Phage_Assembly_MM.git
 cd Phage_Assembly_MM
 sh scripts/fetch_bioformats.sh     # -> third_party/bfmatlab
 sh scripts/fetch_java.sh           # Apple silicon only -> third_party/java
