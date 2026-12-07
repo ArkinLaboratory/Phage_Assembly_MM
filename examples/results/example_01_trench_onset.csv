@@ -1,0 +1,17 @@
+trench_id,onset_frame_matched,onset_frame_ncc,onset_frame_log,onset_frame_log_multiscale,onset_frame_dog,onset_frame_localbg,onset_frame,max_spots,first_cell_signal_lost_frame,intermittent_frames,python_v0_first_punctum_frame,python_v0_outcomes
+3,17,13,17,19,18,19,17,18,24,1,18,lysis/remnant
+9,14,14,14,17,17,17,14,25,23,0,17,lysis/remnant
+12,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,22,0,NaN,divided/exit/merged
+22,NaN,NaN,38,37,37,37,NaN,0,38,0,NaN,divided/exit/present_at_end
+23,34,NaN,34,28,28,28,34,3,28,0,NaN,divided/merged/present_at_end
+27,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,14,0,NaN,exit
+28,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,12,0,NaN,exit
+30,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,15,0,NaN,exit
+31,NaN,NaN,40,39,39,39,NaN,0,39,0,NaN,divided/exit/present_at_end
+33,NaN,NaN,NaN,24,25,24,NaN,0,NaN,0,NaN,divided/exit/present_at_end
+34,NaN,NaN,NaN,1,1,1,NaN,0,22,0,NaN,exit
+38,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,27,0,NaN,divided/exit/merged
+48,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,8,0,NaN,
+50,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,NaN,0,NaN,divided/exit/present_at_end
+53,5,6,5,7,7,7,5,22,12,0,6,debris/divided/exit/lysis/merged/remnant
+55,NaN,NaN,NaN,NaN,NaN,NaN,NaN,0,27,0,NaN,divided/exit/merged

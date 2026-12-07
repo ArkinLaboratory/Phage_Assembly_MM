@@ -5,7 +5,7 @@ Representative outputs of one full pipeline run on the example movie (`Classific
 export_examples(load_config("config/default_config.json"))
 ```
 
-> **Sharing status: NOT yet approved.** These files are derived from unpublished microscopy data. They are git-ignored (`.gitignore`, "example media") and stay local until the data owners confirm they may be shared. When approved, remove those lines from `.gitignore` and commit `examples/` separately.
+> **Sharing status: approved** for this repository by the data owners (Arkin Laboratory). The underlying raw movie is not included.
 
 **All annotations are algorithm-generated. None are human-verified.**
 

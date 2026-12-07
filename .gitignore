@@ -13,12 +13,6 @@ data/**
 outputs/**
 !outputs/README.md
 
-# --- example media: kept local until sharing permission is confirmed (see examples/README.md) ---
-examples/**/*.mp4
-examples/**/*.gif
-examples/**/*.png
-examples/**/*.csv
-
 # --- local archive of superseded code and migration scripts ---
 archive/
 
