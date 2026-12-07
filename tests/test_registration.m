@@ -15,7 +15,7 @@ end
 
 
 function teardownOnce(testCase)
-close_movie(testCase.TestData.movie);
+if isfield(testCase.TestData, "movie"), close_movie(testCase.TestData.movie); end   % setup may have been skipped
 end
 
 
