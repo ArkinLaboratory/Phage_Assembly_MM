@@ -39,5 +39,5 @@ Both are downloaded by the user into `third_party/`, which is git-ignored.
 
 ## Disk and time
 - Downloads: ~50 MB (Bio-Formats) + ~190 MB (Corretto).
-- Example movie: 1.9 GB. Outputs for it: ~350 MB, most of it the `cache/` folder.
+- Example movie: 1.9 GB. Outputs for it: ~140 MB, most of it the `cache/` folder.
 - A full run of the example movie: about 8 minutes on an M3 Pro MacBook Pro. `run_validation`: about 2 minutes.
