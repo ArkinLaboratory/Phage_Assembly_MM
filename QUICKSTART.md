@@ -58,7 +58,7 @@ The default config points at the example movie `data/raw/Classification_test.czi
 ```sh
 sh scripts/run_matlab.sh "run_pipeline('config/default_config.json')"
 ```
-It takes about 8 minutes. Progress is printed per stage. Then check the installation:
+It takes about 7 minutes (6.5 min measured). Progress is printed per stage. Then check the installation:
 ```sh
 sh scripts/run_matlab.sh "run_validation"
 ```

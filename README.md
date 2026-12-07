@@ -118,7 +118,7 @@ sh scripts/run_matlab.sh "run_pipeline('config/default_config.json')"
 sh scripts/run_matlab.sh "run_validation"
 ```
 Or, in the MATLAB desktop: `run("setup_project.m")`, then `run_pipeline("config/default_config.json")`.
-A full run of the example movie takes about 8 minutes on an M-series MacBook Pro. Step-by-step guide for first-time users: **[QUICKSTART.md](QUICKSTART.md)**.
+A full run of the example movie takes about 7 minutes (6.5 min measured) on an M-series MacBook Pro. Step-by-step guide for first-time users: **[QUICKSTART.md](QUICKSTART.md)**.
 
 ## Inputs and outputs
 
