@@ -1,0 +1,136 @@
+{
+  "_about": "Analysis settings for Phage_Assembly_MM. Copy this file per experiment and edit the copy; code never hardcodes these values. Lengths are in micrometres and converted with the pixel size read from the movie. Keys starting with '_' are notes and are ignored by the code. Every parameter is described in docs/parameter_guide.md.",
+  "paths": {
+    "input_movie": "data/raw/Classification_test.czi",
+    "output_folder": "outputs",
+    "reference": {
+      "python_v0_folder": "data/reference/python_v0/<movie>",
+      "delta_export_pattern": "data/reference/delta_exports/*/Trench000001.mat",
+      "_about": "OPTIONAL independent results for the same movie, used only for comparison checks. <movie> is replaced by the movie file name without extension. Missing files: the checks are skipped."
+    },
+    "_about": "Relative paths are relative to the repository folder. Outputs go to <output_folder>/<movie>/."
+  },
+  "channels": {
+    "structure": "Phase",
+    "reporter": "TaYFP",
+    "_about": "Channel names as stored in the file. 'structure' = image used for registration and trench finding (fixed device features)."
+  },
+  "registration": {
+    "method": "profile",
+    "reference_frame": 1,
+    "end_window_um": 3.0,
+    "max_shift_um": 3.0,
+    "_about": "method: profile | phasecorr | normxcorr. 'profile' = 1-D cross-correlation of wall (x) and trench-end (y) intensity profiles. end_window_um = rows kept on each side of the trench mouth and closed end for the y estimate."
+  },
+  "trenches": {
+    "band_threshold": 0.5,
+    "min_pitch_um": 2.5,
+    "lumen_prominence_sd": 0.5,
+    "edge_margin_um": 1.0,
+    "_about": "band_threshold: trench band = rows whose across-column phase variation exceeds this fraction of the maximum. Trench lumens (bright lines in phase contrast) = peaks of the column profile at least min_pitch_um apart, with prominence lumen_prominence_sd x the profile standard deviation. Trenches closer than edge_margin_um to the image border are flagged, not dropped."
+  },
+  "reporter_signal": {
+    "min_signal_above_background": 60,
+    "_about": "A trench 'has reporter signal' if, in any frame, its mean reporter column profile exceeds the band background by this many counts. Used only to flag trenches; empty trenches are kept."
+  },
+  "puncta": {
+    "_about": "Deterministic puncta detection (docs/11_puncta_pilot.md). Lengths in micrometres, converted with the movie's pixel size. Thresholds are in noise units (robust SD of the filter response inside the trench), so they do not depend on brightness.",
+    "mask_half_width_um": 0.9,
+    "_mask": "Spots are searched within this distance of the trench centre line (cells are ~1 um wide; YFP sits 0.16 um right of the phase lumen).",
+    "cell_min_above_wall_counts": 150,
+    "_cell": "'In cell' = smoothed reporter above the Otsu level of the lumen strip AND at least cell_min_above_wall_counts above the PDMS-wall background beside the trench. Without the second condition, Otsu splits an EMPTY trench into 'cell' and gap.",
+    "emission_wavelength_nm_if_missing": null,
+    "_psf": "Theoretical spot sigma = 0.21 * emission wavelength / NA (Zhang et al. 2007). Wavelength and NA are read from the file; emission_wavelength_nm_if_missing is used only if the file lacks it (null = stop with an error).",
+    "variance_stabilize": true,
+    "_variance_stabilize": "Apply the generalized Anscombe transform with the noise model measured by puncta_01_characterize, so photon noise has SD ~1 everywhere (dim background and bright cells alike).",
+    "method": "matched",
+    "_method": "Primary detector: matched | ncc | log | log_multiscale | dog | localbg. All six run for comparison (agreement between them is reported as confidence); the primary one feeds puncta counts and onset. Default 'matched' (Gaussian matched filter): comparable held-out synthetic F1 to log_multiscale, and far fewer detections in empty trenches on the test movie (see outputs/<movie>/reports/04_puncta/report.md).",
+    "background_sigma_um": 0.4,
+    "_background": "Background scale removed by dog (outer Gaussian) and localbg (median window ~2x this).",
+    "parameter_grid": {
+      "sigma_factors": [
+        0.5,
+        0.75,
+        1.0,
+        1.25
+      ],
+      "min_separation_um": [
+        0.1,
+        0.15,
+        0.25
+      ],
+      "thresholds": [
+        2,
+        15,
+        0.25
+      ],
+      "_about": "Searched by puncta_02_synthetic_benchmark on the CALIBRATION split. Spot sigma = factor x the spot sigma measured by puncta_01_characterize. thresholds = [first, last, step] in noise units.",
+      "max_false_per_100um2_cell": 0.5,
+      "_selection": "Selection rule: among settings whose detection rate in the CALIBRATION spot-free frames is at most max_false_per_100um2_cell (a cell is ~2-3 um^2, so 0.5 = about one false spot per 70-100 cell-frames), take the highest calibration F1. Without this cap, max-F1 alone picked thresholds that fire on noise along long filaments."
+    },
+    "_selected_parameters": "The benchmark stage writes the chosen per-method sigma, minimum separation and threshold to <output_folder>/<movie>/cache/tuned_parameters.json; the detect stage reads that file. To fix a method's settings yourself, add it to 'overrides', e.g. {\"matched\": {\"sigma_um\": 0.17, \"min_separation_um\": 0.15, \"threshold\": 6}}; overrides win over the tuned file.",
+    "overrides": {},
+    "fit_window_sigmas": 3,
+    "fit_sigma_range": [
+      0.5,
+      4.0
+    ],
+    "_fit": "2-D Gaussian + constant fitted in a (2*fit_window_sigmas*sigma+1) window on RAW counts. fit_ok requires convergence, width within fit_sigma_range x spot sigma and centre within 2 px of the peak.",
+    "synthetic": {
+      "seed": 20261206,
+      "spot_free_frames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "_spot_free_frames": "ASSUMPTION (visual check only, not human-verified): in these frames the reporter trenches show only diffuse signal. Used as real backgrounds for synthetic puncta and as a stand-in negative control. Replace with a no-phage control movie when available.",
+      "spots_per_image": 12,
+      "snr_range": [
+        1,
+        12
+      ],
+      "sigma_range_um": [
+        0.08,
+        0.25
+      ],
+      "pair_fraction": 0.25,
+      "pair_distance_sigmas": [
+        1.5,
+        4
+      ],
+      "edge_fraction": 0.2,
+      "illumination_gradient": 0.3,
+      "match_distance_um": 0.15,
+      "_about": "SNR = injected peak / local noise SD; the SNR range also covers dimming by photobleaching. Pairs = two spots pair_distance_sigmas x sigma apart (overlap test); edge spots lie within 3 px of the cell boundary. Half of the images get a linear illumination gradient of +/- illumination_gradient/2. Calibration and test use different trenches (alternating reporter trenches) and different seeds. Backgrounds: 'real' = the frames themselves; 'model' = smoothed frame + simulated noise from the measured noise model (spot-free by construction)."
+    },
+    "onset": {
+      "min_spots": 1,
+      "min_consecutive_frames": 2,
+      "_about": "PROVISIONAL until the biological definition of assembly onset is agreed: onset = first frame starting a run of >= min_consecutive_frames frames that each have >= min_spots in-cell puncta."
+    },
+    "temporal_link_um": 0.5,
+    "_temporal": "A spot is 'persistent' if a spot lies within temporal_link_um (registered coordinates) in the previous or next frame.",
+    "review": {
+      "seed": 20261207,
+      "cases_per_category": 12,
+      "validation_cases": 40,
+      "window_half_height_um": 3.5,
+      "weak_snr": 4,
+      "_about": "puncta_04_review_queue picks cases per category (high/low confidence, detector disagreement, weak, crowded, no detections, possible misses) for parameter checking, plus a SEPARATE random validation set of in-cell windows that must never be used for tuning. The reviewer is not shown the category, score or detector agreement (to avoid bias)."
+    }
+  },
+  "video": {
+    "focus_trenches": [
+      3,
+      9,
+      53,
+      23
+    ],
+    "focus_frame_rate": 2,
+    "overview_frame_rate": 3,
+    "focus_scale": 2,
+    "_about": "Annotated videos (videos stage). focus_trenches = trench IDs shown enlarged (IDs from trenches.csv; empty = the trenches with the most in-cell puncta, up to 4). Frame rates in video frames per second; focus_scale = enlargement factor."
+  }
+}
